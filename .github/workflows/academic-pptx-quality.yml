@@ -1,0 +1,40 @@
+name: academic-pptx-quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fast-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate required skill files
+        run: |
+          test -s README.md
+          test -s skills/academic-paper-pptx/SKILL.md
+          test -s skills/academic-paper-pptx/references/academic-theme.css
+          test -s skills/academic-paper-officecli-legacy/README.md
+      - name: Check policy invariants
+        run: |
+          grep -q 'HTML-first' skills/academic-paper-pptx/SKILL.md
+          grep -q 'Native-direct fallback' skills/academic-paper-pptx/SKILL.md
+          grep -q 'OfficeMath' skills/academic-paper-pptx/SKILL.md
+          grep -q '删旧规新' skills/academic-paper-pptx/SKILL.md
+      - name: Python syntax (when scripts are added)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import ast
+          for path in Path("skills").rglob("*.py"):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print("Python syntax check passed")
+          PY
