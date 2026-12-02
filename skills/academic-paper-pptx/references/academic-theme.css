@@ -1,0 +1,30 @@
+:root {
+  --deck-width: 13.333in;
+  --deck-height: 7.5in;
+  --paper: #ffffff;
+  --ink: #20242b;
+  --muted: #687386;
+  --academic-blue: #083f86;
+  --result-orange: #c66a20;
+  --problem-red: #c00000;
+  --term-highlight: #fff4a8;
+  --rule: #d8dee8;
+  --font-sans: "Microsoft YaHei", "Noto Sans CJK SC", "Arial", sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Songti SC", serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--paper);
+  color: var(--ink); font-family: var(--font-sans);
+}
+.slide {
+  position: relative; width: var(--deck-width); height: var(--deck-height);
+  overflow: hidden; background: var(--paper); padding: 0.48in 0.62in 0.46in;
+}
+.slide-title { color: var(--academic-blue); font-weight: 700; }
+.emphasis-mechanism { color: var(--academic-blue); font-weight: 700; }
+.emphasis-result { color: var(--result-orange); font-weight: 700; }
+.emphasis-problem { color: var(--problem-red); font-weight: 700; }
+.term-highlight { background: var(--term-highlight); }
+.source-note { color: var(--muted); font-size: 9pt; }
+.slide, .slide * { box-shadow: none !important; text-shadow: none !important; }
