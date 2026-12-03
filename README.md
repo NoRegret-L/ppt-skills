@@ -7,7 +7,7 @@ A collection of independent Agent Skills, starting with evidence-grounded academ
 | Skill | Status | Purpose |
 | --- | --- | --- |
 | [academic-paper-pptx](skills/academic-paper-pptx/SKILL.md) | Implemented workflow | Evidence-grounded, editable academic presentations |
-| [academic-paper-reading](docs/proposals/academic-paper-reading.md) | Planned; not installable | Source-grounded paper understanding and critical analysis |
+| [academic-paper-reading](skills/academic-paper-reading/SKILL.md) | V1.0 implementation preview; behavioral validation pending | Source-grounded, human-stepwise paper understanding and critical analysis |
 
 ## Installation
 
@@ -29,7 +29,17 @@ If you previously cloned this repository under its former name, update your remo
 git remote set-url origin https://github.com/NoRegret-L/skills.git
 ```
 
-The paper-reading skill is planned, not installable. Installing a skill does not install or verify external conversion dependencies; follow the skill's own requirements.
+The reading skill is implemented as a preview; installation smoke and independent behavioral tests remain pending. Try the canonical CLI command below; do not treat preview as a verified stable release.
+
+```bash
+npx skills add NoRegret-L/skills --skill academic-paper-reading
+```
+
+Installing a skill does not install or verify external conversion dependencies; follow the skill's own requirements.
+
+## Academic paper reading
+
+Source intake → method dependency reconstruction → original-figure-guided manual walkthrough → separate training and inference → evidence-based experimental and innovation analysis → retellable story. Default output is Chinese in chat, with no mandatory parser or sibling skill. Missing evidence and unavailable figures must be disclosed. See the [evaluation protocol](tests/academic-paper-reading/README.md) and [accepted design](docs/proposals/academic-paper-reading.md).
 
 ## Academic paper presentations
 
