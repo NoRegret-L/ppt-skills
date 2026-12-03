@@ -1,6 +1,6 @@
-# Research Skills (ppt-skills)
+# Skills
 
-A monorepo for independent, evidence-grounded research Agent Skills: paper reading, academic presentations, and future research workflows. The repository name and existing installation paths remain unchanged during this migration.
+A collection of independent Agent Skills, starting with evidence-grounded academic workflows and open to future domains. Each implemented skill is independently installable and maintained under the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Skill catalog
 
@@ -8,6 +8,28 @@ A monorepo for independent, evidence-grounded research Agent Skills: paper readi
 | --- | --- | --- |
 | [academic-paper-pptx](skills/academic-paper-pptx/SKILL.md) | Implemented workflow | Evidence-grounded, editable academic presentations |
 | [academic-paper-reading](docs/proposals/academic-paper-reading.md) | Planned; not installable | Source-grounded paper understanding and critical analysis |
+
+## Installation
+
+Install the implemented presentation skill with the [Skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add NoRegret-L/skills --skill academic-paper-pptx
+```
+
+Or clone the repository to inspect the source and follow your agent's installation instructions:
+
+```bash
+git clone https://github.com/NoRegret-L/skills.git
+```
+
+If you previously cloned this repository under its former name, update your remote:
+
+```bash
+git remote set-url origin https://github.com/NoRegret-L/skills.git
+```
+
+The paper-reading skill is planned, not installable. Installing a skill does not install or verify external conversion dependencies; follow the skill's own requirements.
 
 ## Academic paper presentations
 

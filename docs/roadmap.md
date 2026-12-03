@@ -2,8 +2,8 @@
 
 | Workstream | Status | Exit criteria |
 | --- | --- | --- |
-| Repository generalization | In progress | Independent skill layout documented; shared fast CI validates published skills; existing PPT paths and gates retained |
-| Repository rename | Proposed | Owner approves name; old and new install URLs and external references verified |
+| Repository generalization | Complete | Independent skill layout documented; shared fast CI validates published skills; existing PPT paths and gates retained |
+| Repository rename | Complete; install smoke test pending | Repository renamed to NoRegret-L/skills; former repository URL resolves to the same repository ID; canonical installation instructions updated |
 | Academic paper reading | Planned | Requirements approved; implementation and independent trigger/behavior regression evaluations pass |
 | Cross-skill handoff | Proposed | Real reading outputs exist; evidence contract and standalone PPT regression tested |
 
