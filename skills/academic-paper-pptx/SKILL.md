@@ -1,14 +1,14 @@
 ---
 name: academic-paper-pptx
-description: Create, revise, and deliver evidence-grounded academic paper presentations. Default to HTML-first authoring and editable PPTX export; preserve native OfficeMath and V3.7 QA requirements. Use native-direct mode for explicit requests, legacy deck edits, or unsupported conversion features.
+description: Create, revise, and deliver evidence-grounded academic paper presentations using HTML-first authoring and editable PPTX export. Preserve source provenance, native OfficeMath requirements, and structural and visual QA; report unsupported conversion or editing requests.
 ---
 
 # Academic Paper PPTX
 
 ## Operating contract
 
-- Default to HTML-first authoring; retain native-direct PPTX as a supported fallback.
-- Follow **删旧规新**: do not delete a V3.7 capability unless its replacement is implemented and tested.
+- Use HTML-first authoring and editable PPTX export.
+- Follow **删旧规新**: do not remove a quality gate unless its replacement is implemented and tested.
 - Do not invent paper claims, results, citations, figure provenance, or equations.
 - Separate source-derived facts, interpretation, and recommendations.
 - Preserve confirmed user decisions. Do not re-ask settled Grill-me questions unless the project premise changes.
@@ -62,8 +62,8 @@ Install dependencies and Chromium as documented upstream. Do not assume every CS
 
 - Maintain an equation manifest containing stable ID, original LaTeX, source location, and intended display.
 - Never treat an equation screenshot/SVG as equivalent to editable OfficeMath.
-- Where conversion cannot preserve native OfficeMath, insert equations using V3.7 OfficeMath tooling after export.
-- Run legacy equation-object and visual QA gates after insertion.
+- Where conversion cannot preserve native OfficeMath, use independently verified native equation insertion tooling if available. Otherwise report the unmet requirement and do not claim complete delivery.
+- Verify native equation objects in the exported PPTX (OOXML OfficeMath elements), their expected mapping/count, and representative rendered appearance after insertion. Report checks that cannot be performed.
 
 ### 7. QA and delivery
 
@@ -80,15 +80,11 @@ Required gates:
 
 Deliver HTML source, editable PPTX, evidence/figure/equation manifests, and QA report when available.
 
-## Native-direct fallback
+## Unsupported requests
 
-Use V3.7 native-direct workflow when:
-- the user explicitly asks for direct PPTX generation/editing;
-- editing an existing PPTX where HTML round-tripping risks object loss;
-- required objects/features are outside the converter's supported matrix;
-- OfficeMath or other native OOXML requirements cannot be safely restored after conversion.
+For direct PPTX generation/editing, existing decks where HTML round-tripping risks object loss, or unsupported native OOXML features, verify that an appropriate available tool can satisfy the requirements before proceeding. Do not assume this skill includes a separate native-direct writer.
 
-Fallback must retain V3.7 policy gates, provenance checks, and QA. Never silently downgrade to slide screenshots.
+If no verified tool is available, report the limitation, preserve the source deck, and deliver only the supported artifacts with unmet requirements clearly identified. Never silently downgrade to slide screenshots.
 
 ## Scope and safety
 

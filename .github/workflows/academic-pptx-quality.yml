@@ -33,14 +33,9 @@ jobs:
           test -s README.md
           test -s skills/academic-paper-pptx/SKILL.md
           test -s skills/academic-paper-pptx/references/academic-theme.css
-          test -s skills/academic-paper-officecli-legacy/README.md
       - name: Validate all published skills
         run: |
           for dir in skills/*/; do
-            if [ "$dir" = "skills/academic-paper-officecli-legacy/" ]; then
-              test ! -e "${dir}SKILL.md"
-              continue
-            fi
             skills-ref validate "$dir" || exit 1
           done
       - name: Check PPT policy invariants when affected
@@ -49,12 +44,13 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ "$EVENT" = "pull_request" ] && [ -n "$BASE" ] &&
-             git diff --quiet "$BASE" HEAD -- skills/academic-paper-pptx/ skills/academic-paper-officecli-legacy/ .github/ requirements-ci.txt; then
+             git diff --quiet "$BASE" HEAD -- skills/academic-paper-pptx/ .github/ requirements-ci.txt; then
             echo "PPT-specific files unchanged; skipping policy checks"
             exit 0
           fi
           grep -q 'HTML-first' skills/academic-paper-pptx/SKILL.md
-          grep -q 'Native-direct fallback' skills/academic-paper-pptx/SKILL.md
+          grep -q 'Unsupported requests' skills/academic-paper-pptx/SKILL.md
+          grep -q 'Never silently downgrade' skills/academic-paper-pptx/SKILL.md
           grep -q 'OfficeMath' skills/academic-paper-pptx/SKILL.md
           grep -q '删旧规新' skills/academic-paper-pptx/SKILL.md
       - name: Python syntax (when scripts are added)

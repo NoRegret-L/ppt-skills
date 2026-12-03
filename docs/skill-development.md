@@ -8,7 +8,6 @@ Use the [Agent Skills specification](https://agentskills.io/specification) and i
 - Optional scripts/, references/, assets/ belong inside the skill so a standalone installation works.
 - docs/proposals/: drafts and requirements only; do not create placeholder SKILL.md files.
 - tests/<name>/: repository-side fixtures and evaluations when implemented.
-- The existing skills/academic-paper-officecli-legacy/ is a documented compatibility exception without SKILL.md; preserve its path and do not publish it as a skill.
 
 ## Contribution gates
 
@@ -34,6 +33,6 @@ PY
 
 ## CI design
 
-The existing academic-pptx-quality / fast-checks check name remains stable during migration. One workflow runs on every PR and push to main. All published skill definitions and Python syntax are checked; the existing required PPT/legacy files remain mandatory. PPT-specific policy checks run for relevant PR changes, all pushes, or when the diff cannot be computed. PR concurrency cancels superseded runs. The validator is pinned to a reviewed upstream commit; transitive dependencies are not yet fully locked.
+The existing academic-pptx-quality / fast-checks check name remains stable during migration. One workflow runs on every PR and push to main. All published skill definitions and Python syntax are checked; the existing required PPT files remain mandatory. PPT-specific policy checks run for relevant PR changes, all pushes, or when the diff cannot be computed. PR concurrency cancels superseded runs. The validator is pinned to a reviewed upstream commit; transitive dependencies are not yet fully locked.
 
 Rendering, actual OfficeMath object QA, and model-driven behavioral evaluations are not part of the fast gate. Run them for affected behavior before release and disclose any unavailable tooling.

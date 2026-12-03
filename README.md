@@ -9,12 +9,11 @@ A monorepo for independent, evidence-grounded research Agent Skills: paper readi
 | [academic-paper-pptx](skills/academic-paper-pptx/SKILL.md) | Implemented workflow | Evidence-grounded, editable academic presentations |
 | [academic-paper-reading](docs/proposals/academic-paper-reading.md) | Planned; not installable | Source-grounded paper understanding and critical analysis |
 
-The [OfficeCLI V3.7 legacy boundary](skills/academic-paper-officecli-legacy/README.md) is a migration note, not an installable skill. Its original scripts and fixtures have not yet been committed.
-
 ## Academic paper presentations
 
-1. **HTML-first (default):** evidence ledger → natural pagination → semantic HTML/CSS → visual iteration → editable PPTX conversion → structural and visual QA.
-2. **Native-direct (fallback):** use the V3.7 OfficeCLI/PPTX writer for existing-deck edits, unsupported conversion features, or explicit direct-PPTX requests, when the required legacy tooling is available.
+**HTML-first:** evidence ledger → natural pagination → semantic HTML/CSS → visual iteration → editable PPTX conversion → structural and visual QA.
+
+Existing-deck edits, native-direct generation, and unsupported conversion features require independently verified tooling. If unavailable, report the limitation rather than claiming support or silently rasterizing slides.
 
 ## Principles
 
@@ -23,7 +22,7 @@ The [OfficeCLI V3.7 legacy boundary](skills/academic-paper-officecli-legacy/READ
 - Use local snapshots only for effects that cannot be represented as native PPT objects.
 - Never claim native editability for SVG/raster equation images.
 - Keep source HTML immutable; iterate on an audited working copy.
-- Preserve V3.7 QA gates. Remove a rule only when an equivalent or stronger replacement is implemented and tested.
+- Preserve evidence, native equation editability, rendering, and structural QA gates. Remove a quality rule only when an equivalent or stronger replacement is implemented and tested.
 - Skills are independently installable. Exchange optional, documented artifacts rather than requiring sibling skills.
 
 ## External converter
