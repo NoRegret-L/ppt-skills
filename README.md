@@ -53,8 +53,10 @@ The default HTML-to-PPTX adapter targets [Hasasasa/html-to-editable-pptx](https:
 
 ## Maintenance
 
+- [Repository architecture](ARCHITECTURE.md)
+- [Structural debt register](docs/structural-debt.md)
 - [Development guide](docs/skill-development.md)
 - [Roadmap](docs/roadmap.md)
 - [Agent contributor rules](AGENTS.md)
 
-CI validates all implemented skills against the Agent Skills specification, checks Python syntax, and runs PPT-specific policy checks for relevant pull requests and pushes to main. Full browser conversion and Office rendering remain separate integration checks requiring Chromium and/or Office/LibreOffice; fast CI does not certify rendering or native OfficeMath.
+CI checks repository architecture and README catalog consistency, validates all implemented skills against the Agent Skills specification, checks Python syntax, and runs PPT-specific policy checks for relevant pull requests and pushes to main. Full browser conversion and Office rendering remain separate integration checks requiring Chromium and/or Office/LibreOffice; fast CI does not certify rendering or native OfficeMath.
