@@ -1,6 +1,6 @@
 # Reading skill evaluation
 
-V1.0 implementation preview. This directory is repository-only and not required at runtime.
+V1.1 lightweight implementation preview. This directory is repository-only and not required at runtime.
 
 ## Reproduce behavioral evaluation
 
@@ -17,3 +17,7 @@ The implementing assistant inspected original PDF page renders for Transformer F
 ## Fast validation
 
 The repository already validates architecture, catalog and all skill frontmatter in its existing fast CI. No new mandatory dependencies, workflow jobs, or model calls are needed. Validate relative references and JSON fixtures when changing them. Behavioral evaluation is deliberately separate from fast CI.
+
+## V1.1 compression regression
+
+Compare the self-contained V1.1 skill against V1.0 at commit `2dfe37c9f8b6c2b2eb0f8652a1d4c890f0262b5a` with the same model, tools and sources, using all existing cases and the original baseline. Review the prior detailed gates (historical `references/quality-gates.md`) and the new inline gates independently: source provenance, data-flow closure, phase fidelity, original-figure fidelity, math fidelity, scientific validity, retellability, independence and scope. Record raw outcomes and actual runtime token counts if the client exposes them; character/byte reductions alone do not prove token savings or behavioral equivalence. Verify no runtime reference reads are required. Static consolidation is not a substitute for these tests.

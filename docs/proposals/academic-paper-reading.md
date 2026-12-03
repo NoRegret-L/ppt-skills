@@ -1,6 +1,6 @@
 # Proposal: academic-paper-reading
 
-Status: accepted design; V1.0 implementation preview in the skill directory. Stable publication remains blocked by the acceptance criteria below.
+Status: accepted design; V1.1 lightweight implementation preview in the skill directory. Stable publication remains blocked by the acceptance criteria below.
 
 ## Scope
 
@@ -28,3 +28,7 @@ The future reading skill may produce a human-readable analysis and machine-reada
 ## Implementation choices
 
 Reconstruct actual data dependencies and separate training/inference before narrating; cite original figures and local evidence. Upstream research: [paper-reading-skill](https://github.com/xiaofengShi/paper-reading-skill), [precision paper reading](https://github.com/xy-lo/paper-reading-skill), [PDFFigures 2.0](https://github.com/allenai/pdffigures2), [PyMuPDF page rendering](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_pixmap). These are references and optional tools, not copied implementations or vendored dependencies. Prefer prompt-only orchestration plus available mature extraction tools rather than new parsers or a mandatory HTML renderer. Benefits: low dependency and maintenance cost, local scope. Residual risks: model errors, version mismatch, unavailable image rendering, upstream compatibility/license constraints; address via source checks and separate evaluation. No arbitrary scoring weights or new hyperparameters.
+
+## V1.1 chat-first consolidation
+
+User requested minimal context for ChatGPT chat. Merge the core rules from the five runtime references into one Chinese SKILL.md; remove the redundant reference files, not the reading/figure/evidence/phase quality contract. The detailed V1.0 reference instructions remain available in Git history at `2dfe37c9f8b6c2b2eb0f8652a1d4c890f0262b5a` for regression review, not runtime loading. Agent Skills supports concise self-contained skills; no new framework or dependencies are needed. Impact is local to reading. Benefit: smaller instruction payload and no additional reference reads. Risk: compression may reduce compliance with nuanced checks, so stable promotion still requires behavioral comparison with V1.0 and the original baseline. See evaluation protocol.
