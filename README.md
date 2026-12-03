@@ -33,7 +33,7 @@ The paper-reading skill is planned, not installable. Installing a skill does not
 
 ## Academic paper presentations
 
-**HTML-first:** evidence ledger → natural pagination → semantic HTML/CSS → visual iteration → editable PPTX conversion → structural and visual QA.
+**HTML-first:** evidence ledger → natural pagination → semantic HTML/CSS → visual iteration with source fingerprints and page locks → explicit approval and freeze → editable PPTX conversion → structural and visual QA. Local helpers check approved source state and native OOXML content; see the skill for commands and limitations. The converter is pinned in the skill. Real rendering and standalone installation smoke tests remain outstanding.
 
 Existing-deck edits, native-direct generation, and unsupported conversion features require independently verified tooling. If unavailable, report the limitation rather than claiming support or silently rasterizing slides.
 

@@ -1,0 +1,53 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+import zipfile
+
+SCRIPT=Path(__file__).resolve().parents[2]/"skills/academic-paper-pptx/scripts/qa_pptx_objects.py"
+spec=importlib.util.spec_from_file_location("qa",SCRIPT)
+qa=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(qa)
+
+class ObjectTests(unittest.TestCase):
+    def setUp(self):
+        td=tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        self.path=Path(td.name)/"deck.pptx"
+        self.manifest={"slides":[{"text":["Evidence A"],"equations":["eq-01"]}]}
+
+    def fixture(self, text=True, math=True, shadow=False):
+        p,a,r,m,a14=qa.P,qa.A,qa.R,qa.M,qa.A14
+        header=f'<p:sld xmlns:p="{p}" xmlns:a="{a}" xmlns:m="{m}" xmlns:a14="{a14}">'
+        shape='<p:sp><p:nvSpPr><p:cNvPr id="1" name="eq-01"/></p:nvSpPr><p:txBody><a:p>'
+        content=('<a:r><a:t>Evidence A</a:t></a:r>' if text else '')+('<a14:m><m:oMath><m:r><m:t>x</m:t></m:r></m:oMath></a14:m>' if math else '<a:r><a:t>formula image</a:t></a:r>')
+        with zipfile.ZipFile(self.path,"w") as z:
+            z.writestr("ppt/presentation.xml",f'<p:presentation xmlns:p="{p}" xmlns:r="{r}"><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst></p:presentation>')
+            z.writestr("ppt/_rels/presentation.xml.rels",f'<Relationships xmlns="{qa.PR}"><Relationship Id="rId1" Type="{r}/slide" Target="slides/slide1.xml"/></Relationships>')
+            z.writestr("ppt/slides/slide1.xml",header+'<p:cSld><p:spTree>'+shape+content+'</a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>')
+            if shadow:
+                z.writestr("ppt/theme/theme1.xml",f'<a:theme xmlns:a="{a}"><a:outerShdw/></a:theme>')
+
+    def test_native_text_and_equation(self):
+        self.fixture()
+        self.assertEqual(qa.inspect(self.path,self.manifest)["status"],"PASS_STRUCTURAL_ONLY")
+
+    def test_fake_equation_fails(self):
+        self.fixture(math=False)
+        self.assertEqual(qa.inspect(self.path,self.manifest)["status"],"FAIL")
+
+    def test_missing_text_fails(self):
+        self.fixture(text=False)
+        self.assertEqual(qa.inspect(self.path,self.manifest)["status"],"FAIL")
+
+    def test_theme_shadow_fails(self):
+        self.fixture(shadow=True)
+        self.assertEqual(qa.inspect(self.path,self.manifest)["status"],"FAIL")
+
+    def test_slide_count_mismatch_fails(self):
+        self.fixture()
+        self.manifest["slides"]*=2
+        self.assertEqual(qa.inspect(self.path,self.manifest)["status"],"FAIL")
+
+if __name__=="__main__":
+    unittest.main()

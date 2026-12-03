@@ -14,6 +14,8 @@ description: Create, revise, and deliver evidence-grounded academic paper presen
 - Preserve confirmed user decisions. Do not re-ask settled Grill-me questions unless the project premise changes.
 - Keep original HTML and source assets immutable. Iterate on an audited copy.
 
+Read [academic integrity](references/academic-integrity.md) for the original V3.7 academic, visual and tool-first rules. Read [iteration workflow](references/iteration-workflow.md) before authoring or modifying the HTML deck.
+
 ## Workflow
 
 ### 1. Intake and decision lock
@@ -40,20 +42,17 @@ Use semantic HTML with one stable slide root per page. Required metadata:
 
 Use `references/academic-theme.css`. Default to 16:9, white canvas, high information density, clear hierarchy, conclusion-led headings, and restrained semantic emphasis. Use color only where it encodes meaning. Do not add shadows or decorative panels by default.
 
-### 4. Visual iteration
+### 4. Visual iteration and approval
 
-1. Render HTML at presentation dimensions.
-2. Inspect contact sheet and representative dense pages.
-3. Fix overflow, alignment, font fallback, contrast, and source attribution in the audited copy.
-4. Re-render only changed slides when supported.
-5. Keep a concise change log; do not introduce arbitrary design constants without a visual or semantic rationale.
+Follow [iteration workflow](references/iteration-workflow.md). Use a dedicated source directory, stable .slide IDs, browser review, Git history, source snapshots, page locks, explicit user approval and a frozen source receipt. Re-render affected pages; shared resources or slide order changes require full review. Do not export during routine HTML design rounds. Run scripts/deck_state.py verify against the frozen receipt immediately before conversion, and work only on a separate export copy.
 
 ### 5. Editable PPTX export
 
 Use the upstream converter:
 ```bash
 git clone https://github.com/Hasasasa/html-to-editable-pptx.git .tools/html-to-editable-pptx
-python .tools/html-to-editable-pptx/convert.py path/to/deck.audited.html --out path/to/deck.pptx
+git -C .tools/html-to-editable-pptx checkout --detach 17c1dbb76e958543dc2741a7d50ca374354f33b7
+python .tools/html-to-editable-pptx/convert.py path/to/export-copy/deck.html --out path/to/output/deck.pptx
 ```
 
 Install dependencies and Chromium as documented upstream. Do not assume every CSS feature maps to native PowerPoint objects. Text and simple geometry should remain editable; unsupported decoration may be locally rasterized. Review upstream's CSS support matrix before relying on a feature.
@@ -62,7 +61,7 @@ Install dependencies and Chromium as documented upstream. Do not assume every CS
 
 - Maintain an equation manifest containing stable ID, original LaTeX, source location, and intended display.
 - Never treat an equation screenshot/SVG as equivalent to editable OfficeMath.
-- Where conversion cannot preserve native OfficeMath, use independently verified native equation insertion tooling if available. Otherwise report the unmet requirement and do not claim complete delivery.
+- For native operations probe OfficeCLI first, as specified in academic-integrity.md. Where conversion cannot preserve native OfficeMath, use independently verified native equation insertion tooling if available. The adapted V3.7 scripts/native_office_math.py helper requires Pandoc, lxml and python-pptx; verify the exact formula and geometry on a working copy before use. It does not automatically replace HTML equation placeholders or guarantee correct visual rendering. Otherwise report the unmet requirement and do not claim complete delivery.
 - Verify native equation objects in the exported PPTX (OOXML OfficeMath elements), their expected mapping/count, and representative rendered appearance after insertion. Report checks that cannot be performed.
 
 ### 7. QA and delivery
@@ -78,7 +77,9 @@ Required gates:
 - No-shadow policy and language checks.
 - Rendered representative pages reviewed; report unrendered/untested cases explicitly.
 
-Deliver HTML source, editable PPTX, evidence/figure/equation manifests, and QA report when available.
+Run scripts/qa_pptx_objects.py output.pptx --manifest expected.json for native object and explicit shadow checks. The expected manifest contains slides in presentation order, each with text (required editable text snippets) and equations (exact expected native equation object names), e.g. {"slides":[{"text":["Conclusion"],"equations":["eq-01"]}]}. Generate expectations from the approved source, not the converted output. This conservative structural gate does not certify layout, semantic equation correctness or openability in PowerPoint. Inspect actual rendering and perform remaining gates independently.
+
+Deliver the approved HTML source, editable PPTX, evidence/figure/equation manifests, approval receipt, and QA report when available.
 
 ## Unsupported requests
 

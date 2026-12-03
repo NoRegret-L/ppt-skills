@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Inspect actual OOXML. Structural gate only, not a visual/semantic pass."""
+import argparse
+import json
+from pathlib import Path, PurePosixPath
+import posixpath
+import zipfile
+import xml.etree.ElementTree as ET
+
+P="http://schemas.openxmlformats.org/presentationml/2006/main"
+A="http://schemas.openxmlformats.org/drawingml/2006/main"
+R="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+PR="http://schemas.openxmlformats.org/package/2006/relationships"
+M="http://schemas.openxmlformats.org/officeDocument/2006/math"
+A14="http://schemas.microsoft.com/office/drawing/2010/main"
+def q(ns,name): return "{"+ns+"}"+name
+
+def inspect(path, manifest):
+    issues, pages = [], []
+    with zipfile.ZipFile(path) as z:
+        names=set(z.namelist())
+        if len(names)!=len(z.namelist()):
+            raise ValueError("Duplicate OOXML part names")
+        pres=ET.fromstring(z.read("ppt/presentation.xml"))
+        rel=ET.fromstring(z.read("ppt/_rels/presentation.xml.rels"))
+        rels={x.get("Id"):x for x in rel.findall(q(PR,"Relationship"))}
+        slide_ids=pres.findall("./"+q(P,"sldIdLst")+"/"+q(P,"sldId"))
+        if len(slide_ids)!=len(manifest["slides"]) or not slide_ids:
+            issues.append("Slide count mismatch or empty deck")
+        for i,sid in enumerate(slide_ids):
+            r=rels[sid.get(q(R,"id"))]
+            target=r.get("Target")
+            if r.get("TargetMode")=="External" or not r.get("Type","").endswith("/slide"):
+                raise ValueError("Invalid slide relationship")
+            part=target.lstrip("/") if target.startswith("/") else posixpath.normpath("ppt/"+target)
+            if not part.startswith("ppt/slides/") or ".." in PurePosixPath(part).parts:
+                raise ValueError("Unexpected slide target")
+            root=ET.fromstring(z.read(part))
+            expected=manifest["slides"][i] if i<len(manifest["slides"]) else {}
+            native_text=" ".join(x.text or "" for x in root.iter(q(A,"t")))
+            formula_names=[]
+            for shape in root.iter(q(P,"sp")):
+                cn=shape.find(".//"+q(P,"cNvPr"))
+                wrappers=list(shape.iter(q(A14,"m")))
+                math=list(shape.iter(q(M,"oMath")))
+                if wrappers or math:
+                    name=cn.get("name","") if cn is not None else ""
+                    if len(wrappers)!=1 or len(math)!=1 or len(list(wrappers[0].iter(q(M,"oMath"))))!=1 or not name:
+                        issues.append("Malformed native math on slide "+str(i+1))
+                    formula_names.append(name)
+            want=expected.get("equations",[])
+            if sorted(formula_names)!=sorted(want) or len(set(want))!=len(want):
+                issues.append("Native formula identity/count mismatch on slide "+str(i+1))
+            # Required text snippets must occur as actual DrawingML text, not OCR/images.
+            for snippet in expected.get("text",[]):
+                if not snippet.strip() or " ".join(snippet.split()) not in " ".join(native_text.split()):
+                    issues.append("Missing editable text on slide "+str(i+1)+": "+snippet)
+            if not expected.get("text") and not want:
+                issues.append("No native content expectation on slide "+str(i+1))
+            if not native_text.strip() and not formula_names:
+                issues.append("No native text/math on slide "+str(i+1))
+            pages.append({"slide":i+1,"native_equations":formula_names,"native_text_chars":len(native_text)})
+        # Conservative policy: all explicit shadow/glow-style shadow elements in slides,
+        # masters, layouts and themes are disallowed, even if a theme style is unused.
+        for part in sorted(names):
+            if not part.endswith(".xml") or not part.startswith(("ppt/slides/","ppt/slideMasters/","ppt/slideLayouts/","ppt/theme/")):
+                continue
+            root=ET.fromstring(z.read(part))
+            if any(x.tag in {q(A,"outerShdw"),q(A,"innerShdw"),q(A,"prstShdw")} for x in root.iter()):
+                issues.append("Shadow declaration: "+part)
+    return {"status":"FAIL" if issues else "PASS_STRUCTURAL_ONLY","pages":pages,"issues":issues}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("pptx")
+    p.add_argument("--manifest",required=True)
+    a=p.parse_args()
+    try:
+        result=inspect(a.pptx,json.loads(Path(a.manifest).read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, zipfile.BadZipFile, ET.ParseError) as e:
+        result={"status":"FAIL","issues":[str(e)]}
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    return 0 if result["status"]=="PASS_STRUCTURAL_ONLY" else 2
+
+if __name__=="__main__":
+    raise SystemExit(main())
