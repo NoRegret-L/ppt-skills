@@ -32,6 +32,7 @@ For an existing deck, inspect its structure and preserve the established visual 
 - Prefer conclusion-led titles that state the page's supported takeaway.
 - Keep figure source, paper page/figure number, crop provenance, and content hash in the manifest.
 - Do not silently fill gaps with general knowledge.
+- For V3.7-style ordered content plans, run `python scripts/qa_academic_source.py source.json evidence.json` before layout; optionally pass `--fragments extracted.json` after independently extracting ordered slide blocks. See academic-integrity.md for the format. Field-level validation does not replace reading the original paper.
 
 ### 3. HTML-first design
 

@@ -1,6 +1,6 @@
 # PPT acceptance cases
 
-Fast tests exercise source version/lock/approval changes and synthetic OOXML structural regressions. They do not certify a real PowerPoint file or an agent model's behavior.
+Fast tests exercise source version/lock/approval changes, evidence and source order/semantic emphasis/figure hash checks, and synthetic OOXML structural regressions. They do not certify a real PowerPoint file or an agent model's behavior.
 
 Positive triggers: "根据论文制作学术汇报 PPTX"; "修改第 3 页 HTML，保留其他页面"; "终版确认，导出可编辑 PPTX". Negative triggers: "只精读论文，不做 PPT"; "总结文章，不做幻灯片". Evaluate actual agent routing and report model/configuration and raw cases separately before claiming trigger validation.
 

@@ -21,3 +21,9 @@ Explain motivation, assumptions, variables, mathematical operations and downstre
 ## Acceptance
 
 Inspect actual output: evidence mapping, natural page order, title fit, source-image hashes, semantic emphasis, header/footer, no shadows, native OMML count and identity, representative rendered PPTX pages and per-equation visual inspection. Do not infer PASS from static syntax or an unrendered file.
+
+## Executable source checks
+
+The V3.7 source-plan shape is an object with claims keyed by ID (title, evidence_ids) and ordered items (id, claim_id, kind). Paragraphs carry text and source; optional emphasis marks have text and role. Equations carry latex and source. Tables carry headers, rows and source. Figures carry asset, sha256, source_kind, source_locator and caption; faithful redraws also carry reason and original_url. The evidence ledger is an array of records with id, verified_against_source, source/location or paper_id/paper_version/locator. Supplemental records include source_excerpt, claim, slide_text and placement. Generate the data from approved source material.
+
+Run scripts/qa_academic_source.py source.json evidence.json. Optionally pass --fragments extracted.json, an array of independently extracted content blocks in slide order with source_id, kind and the corresponding text/latex/headers/rows/sha256/source_locator fields. It detects missing/reordered items, changed contents, paragraph splits within sentences and split non-paragraph objects; the manifest must describe actual content rather than reusing the input as supposed evidence. Structural PASS does not prove correctness, visual fit, or original-source verification.
