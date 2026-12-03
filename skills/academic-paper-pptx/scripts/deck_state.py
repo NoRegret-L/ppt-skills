@@ -28,7 +28,7 @@ class SlideParser(HTMLParser):
         if self.active or not self.spans:
             raise ValueError("Unclosed slide or no .slide roots")
 
-    def offset(self):
+    def source_offset(self):
         line, col = self.getpos()
         return self.offsets[line-1] + col
 
@@ -42,7 +42,7 @@ class SlideParser(HTMLParser):
             if tag not in ("section", "div", "article"):
                 raise ValueError("Slide root must be section, div or article")
             self.ids.add(sid)
-            self.active = [tag, sid, self.offset(), 1]
+            self.active = [tag, sid, self.source_offset(), 1]
         elif self.active and self.active[0] == tag:
             self.active[3] += 1
 
@@ -55,7 +55,7 @@ class SlideParser(HTMLParser):
             self.active[3] -= 1
             if self.active[3] == 0:
                 _, sid, start, _ = self.active
-                end = self.text.index(">", self.offset()) + 1
+                end = self.text.index(">", self.source_offset()) + 1
                 self.spans.append((sid, start, end))
                 self.active = None
 
